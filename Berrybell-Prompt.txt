@@ -1,0 +1,316 @@
+# Berrybell Creamery — Parfait Builder
+
+Build the complete interactive page described below. Return a working index.html with the CSS, JavaScript, vector icons, mask generation and four font faces embedded. Use plain HTML, CSS and browser APIs. The seven supplied MP4s load from the local media/strawberry/ folder. Deliver the runnable page and test it. Keep every visible string in English, including punctuation, casing and spacing. Use the title “Parfait Builder — Berrybell Creamery”.
+
+## The first frame
+
+Open on a single photographic still life filling the viewport. A tall, clear mason jar stands exactly in the middle of a square speckled pink terrazzo tile. The pink plaster wall meets a matching tabletop behind it. The jar casts a long shadow to the right. Soft blossom shadows enter from the upper right. All of this, including the reflections in the glass, comes from frame zero of video 1. The still life remains the entire background. Keep the footage at its natural color and aspect ratio. Do not draw a second jar, add a tint, generate ingredients, place a card behind the entire interface, or introduce a hero headline.
+
+The page reads like an annotated photograph. The upper left has the shop name in a tall, delicate serif. A small mono tagline, seven fine progress bars, a step count, burgundy price and two frosted buttons complete the header. A translucent “PREVIEW · EMPTY JAR” capsule floats directly above the rim. A slim 350 ml scale sits just outside the right side of the glass. The right-hand area is quiet until a layer has been added. On the left, a faint circular guide passes through a pink granola icon. Beside the icon, place the Granola title, its specification and the dark “Add granola” button with a pink “+ $1.20” chip. The next icons descend along the arc. The active ingredient information sits directly on the photograph. Only the final receipt gets a panel.
+
+The intended path is seven deliberate additions to the same jar. Each addition takes over the photograph for a moment, with one huge, faint, italic phrase passing behind the glass. Once the ingredient settles, restore the controls, name its layer and offer the next ingredient. After fresh berries, the visitor may omit the crunch. The order is a front-end demonstration. “Place order →” shows the specified serving state locally and must never initiate a payment, request personal details or send an order.
+
+## Source assets and recipe data
+
+Use the following data in array order. Each src is a case-sensitive video path relative to index.html. Each path is SVG path data for the corresponding step icon. Use one path per icon with viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="1.4" and round caps and joins. Draw the header controls with inline SVG as well. The icon paths and mask contour are supplied here as reproducible approximations of the described silhouettes.
+
+The fields band and fill are percentages of STAGE HEIGHT measured down from the top. band positions the row center. fill positions the top of the colored liquid indicator AFTER the addition. cents is the add-on in integer US cents. word and wordColor control the temporary background lettering. dot colors both the annotation and the hovering cursor.
+
+```json
+[
+  {
+    "bar": "01 GRANOLA",
+    "name": "Granola",
+    "spec": "House-made granola · 60 g",
+    "action": "Add granola",
+    "cents": 120,
+    "word": "the base",
+    "wordColor": "#b07a4a",
+    "dot": "#c9935a",
+    "band": 77.1,
+    "fill": 72,
+    "src": "media/strawberry/1.mp4",
+    "path": "M4 8 7 5l4 1 1 4-4 3-4-1ZM13 13l4-3 4 2-1 5-4 1-3-2ZM6 16l3-1 2 3-2 3-4-2ZM16 4l2 1-1 2-2-1ZM2 14h.1M14 21h.1"
+  },
+  {
+    "bar": "02 YOGURT",
+    "name": "Greek yogurt",
+    "spec": "Greek yogurt · 100 g",
+    "action": "Spoon in yogurt",
+    "cents": 140,
+    "word": "greek yogurt",
+    "wordColor": "#c79aa8",
+    "dot": "#ffffff",
+    "band": 66.7,
+    "fill": 61,
+    "src": "media/strawberry/2.mp4",
+    "path": "M3 11h18c-.4 5-3.9 8-9 8s-8.6-3-9-8ZM9 21h6M6 8c1-3 5-1 6-5 3 1 4 3 3 5M15 6q3 0 4 2"
+  },
+  {
+    "bar": "03 COMPOTE",
+    "name": "Berry compote",
+    "spec": "Strawberry-raspberry compote · 80 g",
+    "action": "Swirl in compote",
+    "cents": 110,
+    "word": "berry swirl",
+    "wordColor": "#b8405f",
+    "dot": "#b0244a",
+    "band": 53.5,
+    "fill": 47.5,
+    "src": "media/strawberry/3.mp4",
+    "path": "M21 11c0 6-5 10-10 10C1 21-1 7 9 4c6-2 11 3 9 9-2 6-11 5-11-1 0-5 7-6 7-1 0 2-2 3-3 2"
+  },
+  {
+    "bar": "04 HONEY",
+    "name": "Honey",
+    "spec": "Raw wildflower honey · 15 g",
+    "action": "Drizzle honey",
+    "cents": 60,
+    "word": "honey",
+    "wordColor": "#c99545",
+    "dot": "#d6a24a",
+    "band": 45,
+    "fill": 42,
+    "src": "media/strawberry/4.mp4",
+    "path": "M12 2C11 6 5 11 5 15a7 7 0 0 0 14 0c0-4-6-9-7-13ZM8.4 15a3.9 3.9 0 0 0 3.1 3.5"
+  },
+  {
+    "bar": "05 CLOUD",
+    "name": "Yogurt cloud",
+    "spec": "Whipped Greek yogurt · 100 g",
+    "action": "Top with yogurt",
+    "cents": 120,
+    "word": "cloud",
+    "wordColor": "#c79aa8",
+    "dot": "#ffffff",
+    "band": 35.6,
+    "fill": 34,
+    "src": "media/strawberry/5.mp4",
+    "path": "M6 18a4.5 4.5 0 0 1-.4-9 6.4 6.4 0 0 1 12.4 1 4 4 0 0 1 0 8Z"
+  },
+  {
+    "bar": "06 BERRIES",
+    "name": "Fresh berries",
+    "spec": "Raspberries + strawberries · 30 g",
+    "action": "Top with berries",
+    "cents": 80,
+    "word": "fresh berries",
+    "wordColor": "#c2405e",
+    "dot": "#e2557c",
+    "band": 28.5,
+    "fill": 24,
+    "src": "media/strawberry/6.mp4",
+    "path": "M12 8c-5-3-10 .2-8 5 1.2 3.5 6 8 8 8s6.8-4.5 8-8c2-4.8-3-8-8-5ZM12 8Q8 7 7 3q4 0 5 5Zm0 0q1-5 6-5-2 4-6 5ZM8 12v.6M15.8 12v.6M12 16v.6"
+  },
+  {
+    "bar": "07 FINISH",
+    "name": "The crunch",
+    "spec": "Granola crumble + pistachio · 8 g",
+    "action": "Scatter crunch",
+    "cents": 70,
+    "word": "the crunch",
+    "wordColor": "#b9894f",
+    "dot": "#9aae5a",
+    "band": 19.4,
+    "fill": 19,
+    "src": "media/strawberry/7.mp4",
+    "path": "M12 2c.6 5 2 6.5 7 7-5 .7-6.3 2.2-7 7-.7-4.8-2-6.3-7-7 5-.5 6.4-2 7-7ZM4 20h16M19 3v3M17.5 4.5h3"
+  }
+]
+```
+
+Each MAGI-2 clip is 1920 × 1080, H.264, 25 fps, 106 frames, 4.24 seconds, with no audio track. The sequence shows granola falling into the empty jar, thick Greek yogurt spooned in, red compote swirling through yogurt, a thin thread of honey, a whipped yogurt crown, falling raspberries and strawberry pieces, then granola crumble, pistachio and mint. Use seven real <video muted playsinline preload="auto"> elements stacked at inset:0, width and height 100%, object-fit:cover. Set muted and playsInline as properties. Hide native controls. Keep all layers registered. Start with only video 1 visible, paused at 0.000 s. The next clip begins on a visually matching state. Dissolve the small differences between adjacent clips using the crossfade specified below. Preserve the 4.000 s stopping point even though another 0.24 s is available.
+
+Google Fonts source stylesheets, for obtaining the files during assembly
+- https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1
+- https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500
+
+Use these exact Latin WOFF2 sources, in the matching @font-face declarations
+- Instrument Serif, normal, 400    https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2
+- Instrument Serif, italic, 400    https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7M.woff2
+- DM Mono, normal, 400             https://fonts.gstatic.com/s/dmmono/v16/aFTU7PB1QTsUX8KYthqQBA.woff2
+- DM Mono, normal, 500             https://fonts.gstatic.com/s/dmmono/v16/aFTR7PB1QTsUX8KYvumzEYOtbQ.woff2
+
+Fetch the binary font files during assembly, encode their real bytes and embed as url(data:font/woff2;base64,…) format("woff2"). Include the corresponding font licenses in the deliverable. Use font-display:swap and font-synthesis:none. Use Instrument Serif 400 for the brand, prices, ingredient names, receipt title and total. Reserve the real italic face for the giant words. Use DM Mono 400 for the small technical text, and 500 for the top scale label. Buttons use system-ui, -apple-system, "Segoe UI", sans-serif. Let a system fallback supply missing → and ↺ glyphs. No other remote assets, JavaScript libraries, icon fonts, audio, generated pictures, gradients over the photograph or unrelated navigation.
+
+## Palette and units
+
+- Page and exposed margins #e4c3c8. Wall reference #f8e6ec is already in the photograph.
+- Ink #3b2530. Muted text rgba(59,37,48,.55). Dark pills #2a1820. Price and receipt total #7a1d3a.
+- Active icon and completed bars #d8738c. Current bar #8b2a46. CTA chip background #e2557c with white text. Title dot #b0244a. Scale fill #a83a5a.
+- Main easing cubic-bezier(.22,.8,.24,1). Camera easing cubic-bezier(.65,0,.25,1).
+- W and H are current viewport dimensions in CSS pixels. One u = min(W/100, .016·H). Set --u:min(1vw,1.6vh). Set --sw to the computed SW in px. Throughout this brief, e.g. 1.58% SW means .0158 × SW. Use calc() with these variables. Keep subpixel coordinates.
+- Use border-box sizing. Zero body margin. Fix the scene to all four edges, hide overflow, keep the viewport non-scrolling and account for changes in available mobile height. Set overflow:clip and overflow-anchor:none on the fixed scene so focusing a button or inserting a receipt cannot scroll the oversized stage. Include a viewport meta tag. Avoid a page-load flash.
+
+## Scene coordinates
+
+The jar centerline in every frame is x=.4945 of the source width. The body extends from x=.396 to x=.594. The rim is around y=.261 and the base y=.833. Center this line on W/2. A small photographic asymmetry matters here.
+
+Create a scene containing a transformed 16:9 stage and independent viewport-level controls. Within the stage, stack the video group, a full-stage masked word layer, the preview pill, scale, anatomy rows and a transparent semantic jar button. Only the video group gets the edge fade. Keep header, arc, ingredient information, receipt and cursor outside the transformed stage. The camera moves the photograph while header and receipt stay still. The transparent jar button covers the glass from roughly x=.396 to .594, y=.261 to .833. Give it the current action as its accessible name. Decorative foregrounds must pass pointer events through to it.
+
+Use this layout algorithm on initial render, resize and orientation changes. In the pseudocode, * is multiplication. All numeric outputs are in px.
+
+```js
+const portrait = W <= H
+const u = Math.min(W / 100, H * .016)
+let SW, SH, SY, fadeSides = false
+if (portrait) {
+  SH = Math.min(.66 * H, 1.2 * W)
+  SW = SH * 16 / 9
+  SY = .47 * H - .57 * SH
+} else {
+  SW = Math.max(W, H * 16 / 9, W / (2 * .4945))
+  SH = SW * 9 / 16
+  if (SH > 1.12 * H) {
+    SH = 1.12 * H
+    SW = SH * 16 / 9
+    fadeSides = true
+  }
+  SY = Math.max((H - SH) / 2, Math.max(60, .075 * H) - .085 * SH)
+}
+const SX = W / 2 - SW * .4945
+const cx = SX + .4945 * SW
+const cy = SY + .57 * SH
+const R = Math.min(SW * (.4945 - .396) * 3.3, cx - Math.max(130, 9 * u))
+```
+
+Size the absolute stage to SW × SH at (0,0) with transform-origin:0 0 and transform:translate3d(SXpx,SYpx,0). For fadeSides, apply linear-gradient(to right,transparent,#000 7%,#000 93%,transparent) as mask-image and -webkit-mask-image to the video group. In portrait use linear-gradient(to bottom,transparent,#000 10%,#000 88%,transparent). In ordinary landscape use no edge mask. Recalculate layout without restarting a video, changing the step or replaying the entrance.
+
+## Header, aligned along the top
+
+Use a fixed flex row with padding 1.8u 2.2u and gap 2.2u. Vertically center the groups. Leave room for the center progress indicator between the brand group and right group. Avoid overlaps on compact displays.
+
+1. “Berrybell Creamery” in Instrument Serif max(20px,1.75u), tracking −.01em, one line.
+2. “• REAL FRUIT / GREEK YOGURT / GOODNESS” in muted DM Mono max(9px,.62u), uppercase, tracking .12em.
+3. Seven equally spaced segments in the middle. Each is 4.9u wide, gaps 1.1u, bar height 2px, track rgba(59,37,48,.16). Put the matching bar string below each, DM Mono max(8.5px,.58u), tracking .08em, muted. Give the current step a solid #8b2a46 bar and ink text. Once completed, expand a #d8738c background from 0% to 100% width from the left in .8s. Future segments stay pale. Keep the bars visible on the receipt, with no active step.
+4. Right group with a 1.6u gap. Counter “01/07” in DM Mono max(11px,.8u). Price starts at “$3.50”, Instrument Serif max(24px,2.2u), #7a1d3a, with a small raised dollar sign and two decimals. Then play/pause and reset in that order. Each is a circle of diameter max(34px,3u), background rgba(255,255,255,.62), subtle soft shadow, ink icon. On hover scale to 1.07 and turn white. For a consistent 24 × 24 stroke drawing, use path d="M7 4 20 12 7 20Z" for play, d="M8 5v14M16 5v14" for pause and d="M4 10a8.2 8.2 0 1 1 1.5 7M4 4v6h6" for reset. Give the controls accessible names and visible keyboard focus.
+
+## Details anchored to the photograph
+
+Preview capsule
+Center it at (49.45%,10.2%) using translate(-50%,-50%). Frosted white rgba(255,255,255,.55), backdrop blur 6px, padding .6em 1.4em, fully rounded. DM Mono max(10px,.73% SW), uppercase, tracking .16em. Start with “PREVIEW · EMPTY JAR”. After each valid addition use “PREVIEW · AFTER ” followed by the just-completed name in uppercase. Show the last completed ingredient even while the next one is offered.
+
+350 ml scale
+Anchor a vertical 1px line at x=61.2%, top=16%, height=67.3% of SH, color rgba(59,37,48,.18). It ends at the base y=83.3%. Use short, horizontal ticks and labels on the right. Label them “100”, “200”, “300”, “350 ml”. Place them linearly at y = 83.3 − 67.3 × milliliters / 350 percent of SH. The top mark is ink and medium weight, others muted. DM Mono max(9px,.62% SW). Keep numbers clear of nearby leader lines. Draw a 1.5px #a83a5a fill growing up from the base, initially empty. The eight fill-top values are [83.3,72,61,47.5,42,34,24,19]. If its parent is the scale, set height to (83.3 − fillTop) / 67.3 × 100%. Animate height for .9s with the main easing. The mark denotes capacity, independent of the ingredient weights.
+
+Layer anatomy
+Initially empty. Each addition creates exactly one persistent row with its center at the ingredient’s band y-coordinate. Begin at x=52% of SW, inside the jar. Draw a 1px horizontal leader of length 14.6% SW in rgba(59,37,48,.35). Start the text block 15.8% SW to the right of that start, i.e. x=67.8% SW. Show a small dot in the exact dot color, then name in Instrument Serif max(15px,1.58% SW). The newest name is max(17px,1.8% SW). Put the exact spec on the next line in muted DM Mono max(9.5px,.68% SW). Use modest line heights. For a new row, scale the line from 0 to 1 from its left end over .7s. Fade text from 0 to 1 over .6s and move it from translateX(10px) to 0 over .7s. Keep existing rows and reduce the prior newest title to normal size. Prevent clipping on narrower landscape windows by letting specifications wrap if necessary.
+
+## Ingredient selector and active information
+
+On landscape, draw a 1px circle rgba(59,37,48,.22) of diameter 2R, centered at (cx,cy). Show just the left half via clip-path:inset(0 50% 0 0). Keep the seven independent button centers on the perimeter. Keep the labels horizontal. For i in 0…6 and n the number of additions already committed, use
+
+```js
+const d = i - n
+const a = (155 + 18 * d) * Math.PI / 180
+const x = cx + R * Math.cos(a)
+const y = cy - R * Math.sin(a)
+const hidden = d < -2 || d > 3 || y < Math.max(84, 7 * u)
+```
+
+This puts the current icon at the upper left and the upcoming icons below it. Advancing one step moves each icon up the guide by 18 degrees. Use translate3d for positioning and center each button at its computed point. Set initial positions without transitions. On subsequent changes animate position and size for .9s with the main easing, opacity for .6s. Hidden buttons have opacity 0, no focus and no pointer events. Earlier visible buttons have a white disk and .5 opacity. Only the current button can add a layer.
+
+Inactive disks are max(36px,3.1u) in diameter with #f6dfe6 fill, a .45u translucent white halo and an ink line icon. Put their serif name to the right in max(15px,1.35u), rgba(59,37,48,.62). The active disk grows to max(48px,4.4u), fill #d8738c, white icon, with box-shadow:0 0 0 .7u rgba(216,115,140,.18), 0 0 3u rgba(216,115,140,.45). Convert u to valid CSS lengths. Hide its small label.
+
+Vertically center the active information at the current icon’s y. Left edge = current icon center x + half its active diameter + 1.6u. Left align the text, leaving the jar visible.
+- First line, small #b0244a dot followed by the exact name, Instrument Serif max(24px,2.1u). On step seven only, add a small outlined “OPTIONAL” capsule.
+- Next line, the exact spec, muted DM Mono max(10px,.72u).
+- Below it, a fully rounded #2a1820 button. White action text in system sans max(12px,.95u). Nest a #e2557c rounded chip containing “+ $x.xx” in white DM Mono .78em. Keep them on one line. On hover translate up 2px and deepen the shadow.
+- On the final step only, show an underlined “Finish without crunch →” action under the button.
+
+## How the type sits behind glass
+
+Within a stage-sized outer mask, center a full-size inner flex layer. Render the current word in real Instrument Serif italic 400, size 15.5% SW, tracking −.02em, line-height 1, lowercase, nowrap. Translate the lettering upward by 14% of its own line box. Use wordColor without tinting the image. Fade opacity 0 → .36 over .45s. No text shadow, stroke, opaque banner or blend mode. The glass should always be clearly in front of the type.
+
+Create a detached transparent 1280 × 720 canvas once. Paint it solid white, set globalCompositeOperation to "destination-out" and filter to "blur(3px)". Fill this Path2D and a separate ellipse centered (633,170) with radii 118,62, removing the body, shoulders, neck and crown.
+
+```text
+M527 188 Q633 169 739 188 L739 224 Q738 241 749 250 Q760 260 760 282 L760 509 Q760 578 729 588 Q633 613 537 588 Q507 578 507 509 L507 282 Q507 260 518 250 Q528 241 527 224 Z
+```
+
+Use the resulting PNG data URL as both mask-image and -webkit-mask-image on the OUTER lettering layer. Set both mask sizes to 100% 100%, no-repeat, with alpha masking. The mask remains in stage coordinates throughout zoom. Apply counter-scaling only to the INNER layer, with a separate child for the upward shift. Never draw remote video pixels into this canvas.
+
+## State, price and timing
+
+Use a single state controller. n is the number of completed layers, initially 0. The next ingredient has index n. Keep the independent phases building, pouring, receipt and serving. Maintain a busy flag and an autoplay flag. A skipped seventh layer must produce a receipt at n=6. Never infer the entire phase from n alone.
+
+Initially show the base price of 350 cents. Sum only committed additions and format all values with two decimals. These are the exact visible checkpoints
+
+Completed    Price     Next action / final state
+0            $3.50     Add granola
+1            $4.70     Spoon in yogurt
+2            $6.10     Swirl in compote
+3            $7.20     Drizzle honey
+4            $7.80     Top with yogurt
+5            $9.00     Top with berries
+6            $9.80     Scatter crunch or Finish without crunch →
+7           $10.50     Receipt
+
+While building, the counter shows min(n+1,7), padded to two digits, followed by “/07”. Leave “07/07” on either receipt. Color only actually completed bars. One icon, one action, one price change and one video correspond to each step.
+
+Initial reveal
+Park video 1 on its first decoded frame. Reveal on loadeddata or after 1.5s, whichever happens first, once only. Fade from opacity 0 and translateY(14px) to opaque and resting position over 1s on the main easing. Stagger starts in seconds. Logo .05, tagline .15, step bars .25, right group .30, preview .45, active information .50, scale .55. Place arc items at their initial coordinates immediately. Separate reveal wrappers, placement transforms and temporary pour fades so each can run independently.
+
+Single addition
+1. A click on the dark button, the transparent jar area or the active icon calls the same guarded function. If busy, showing a receipt or already serving, ignore additions. Lock synchronously. Set the current word and color and add a pour class to body. In .28s fade the tagline, step bars, counter, preview, scale, layer list, arc, arc items and active information to 0. Clear the cursor fill. Keep logo, price, play/pause and reset visible. Fade the word to .36 in .45s.
+2. At +260ms play the correct video from 0 at playbackRate=1.6. Wait for a decodable frame before exposing the clip. For steps 2…7, leave the preceding paused frame underneath at full opacity, fade the incoming clip from 0 to 1 over .32s linear, and hide the old frame after 360ms. Never fade both to transparency at once.
+3. Use requestVideoFrameCallback with mediaTime and a requestAnimationFrame/currentTime fallback. At 4.000s of MEDIA time, pause and park exactly there, seeking back if necessary. At 25 fps this is zero-based frame 100. The playing portion takes about 2.5 real seconds at the given rate. Keep the new frame on screen. Use a once-only completion guard. Waiting for “ended” would overshoot.
+4. Increment n exactly once. Fade the word to 0, update the bars, counter, active information, preview text, newest anatomy row, scale and arc. Count the price from the previous total to the new total over 650ms using 1 − (1−t)^3, rounded to cents. Commit the exact final value. After 180ms remove pour, letting the UI fade back in over .28s. Unlock after a further 650ms. With decoded media a regular step takes approximately 3.59s including these delays.
+5. After the seventh commit keep the selector and active information hidden. Stop autoplay and transition to the receipt. The optional link after step six should go directly to that same transition, hold clip 6 at 4.000s, retain six anatomy rows, and omit crunch from the receipt. No seventh video, price animation or extra layer on skip.
+
+Autoplay and cancellation
+- Play toggles sequential automatic additions and changes the triangle to pause. Wait 700ms after each step unlocks before triggering the next. Autoplay includes the optional crunch unless the visitor skips first. Pause cancels the next automatic step while allowing a pour already in flight to settle. Stop at the receipt. Play on a receipt resets the builder and begins a new automatic run after 1.2s.
+- Reset and “Build another ↺” stop autoplay, invalidate pending events, timers and frame callbacks, reverse any push-in over 1.1s, hide word and receipt, clear all rows and restore the original empty jar, counter, first active icon, preview and $3.50. Pause all videos and return the first one to 0. Repeated reset during a crossfade must leave a single visible empty jar. Use a run token or cancellation signal so an old callback cannot commit a new layer after reset.
+- If a video is still buffering, keep the previous valid frame. On a media error restore the current action and allow a retry without adding a layer or charging for it.
+
+## Receipt and serving
+
+Receipt arrival
+Fade out the ingredient controls. Wait 250ms and slide a frosted card into place from translateX(-40px) to 0. Transition opacity for .6s and transform for .8s using the main easing. Left = max(24px,cx−R−7u), top = max(90px,cy−210px). Keep it in the viewport on short screens by compacting its spacing as needed. Width 310px including padding, background rgba(255,250,251,.92), backdrop blur 10px, radius 14px, padding 22px 22px 18px, shadow 0 24px 60px rgba(59,37,48,.14). Keep the photograph, preview, scale and annotations in place behind it.
+
+Set exactly this hierarchy
+- “ORDER SUMMARY” in muted uppercase DM Mono 10px with .14em tracking.
+- “Your parfait, composed.” in Instrument Serif 28px.
+- A fine ruled list in DM Mono 11px, names left aligned and amounts right aligned. First “Mason jar” / “350 ml”, then “Base” / “$3.50”, then each completed name / “+ $x.xx” in recipe order.
+- A total row with “TOTAL” at left and “$10.50” or “$9.80” at right in burgundy Instrument Serif 30px.
+- One dark, full-width “Place order →” pill.
+
+Serving
+On “Place order →”, measure both pane heights. Animate the card from the receipt height to the shorter serving height in .6s and crossfade panes over .45s. Disable the outgoing pane immediately. Use the following exact text in order
+
+ORDER #0427
+Serving…
+Your parfait is being layered at the counter, the same way you built it. Ready in about three minutes.
+
+Below the copy put a 2px progress track. Grow the accent fill from left to right over 3.2s linear with .4s delay. Include a “Build another ↺” button. The serving state remains until another action. No automatic navigation.
+
+At order time fade out the preview, layer list and scale. Set the background word to “enjoy”, color #c47a90, Instrument Serif italic 20% SW, letter-spacing .42em, opacity .36. Center the actual letters by compensating for the trailing tracking. After 350ms start a smooth 1.6s push-in on the camera easing. Set k=1.55 on landscape and 1.35 on portrait. With the stage origin at (0,0), let px=.4945·SW, py=.20·SH. Use translate3d(SX+(1−k)·px, SY+(1−k)·py, 0) scale(k) in CSS pixel units. Animate around that anchor so the crown stays visible while the base moves down. For each intermediate k, apply scale(1/k) to the inner word layer about (px,py). Keep the mask aligned with the growing jar. Reverse to k=1 in 1.1s on reset.
+
+## Cursor and touch
+
+For a mouse pointer only, show a fixed circular ring, diameter 34px, 1.5px solid rgba(59,37,48,.55), pointer-events:none. Keep the native cursor visible. Each animation frame move its center 20% of the remaining distance toward the mouse. Over the interactive jar, expand to 58px and fill with the NEXT ingredient’s dot color at .9 opacity. Substitute #fbf3f5 for white layers. Clear the fill during a pour, on exit and upon completion. Hide the ring on touch and when the pointer leaves the window. Retain the 2px hover lift on every dark pill and 1.07 hover scale on round controls.
+
+## Portrait, short landscape and reduced motion
+
+- Use portrait mode at max-aspect-ratio:1/1. Keep the brand, price and two round controls in the header. Hide the tagline and counter. Show the seven progress bars as a full-width bottom row 16px from each side and 14px above the bottom. Hide their labels.
+- Use the smaller stage and vertical mask defined earlier. Keep the preview and ml scale. Hide the anatomy list, circular guide and small ingredient labels. Arrange visible icons horizontally at y=SY+.93·SH. Position each x at W/2 + (i−n)·max(46px,9u), with the active icon centered. Preserve active styling and the relative visibility range. Center the current information under that row with 5vw margins, centered text, and room for the final skip action.
+- Anchor the portrait receipt at bottom:16px, centered horizontally with safe side margins. Slide it upward from 40px below, preserving horizontal centering. Keep all actions usable on smaller screens. If height is constrained, reduce decorative spacing first.
+- On compact landscape, hide arc items that would run into the header band. Avoid overlap between labels, the jar and the receipt. Preserve the scene alignment and prioritize access to the primary actions.
+- With prefers-reduced-motion:reduce, use .01s CSS transitions and animations. Never call video.play(). Seek the appropriate clip directly to 4.000s, wait for the seeked frame and commit it. Skip the long reveal, count-up, pointer interpolation and camera motion. Retain the final composition and all prices, actions and receipt states.
+- Use semantic buttons, keyboard activation, descriptive names on icon controls, visible focus, and an unobtrusive live region for completed ingredients and final totals. Hidden or inactive controls must not capture clicks or tab focus.
+
+## Finishing values for details left open in the description
+
+Use the following reconstruction choices wherever a precise measurement was not supplied. Keep the nominal geometry above on regular screens.
+- Make the active title dot .31em in diameter, with .32em between the dot and the name. Use line-height 1.12. Give the specification a line-height of 1.35 and margins .6em above and 1.55em below. Balance wrapped specification lines so a final unit does not sit alone.
+- For the add button use a 500 weight, line-height 1.2, padding .84em 1em .84em 1.55em and a 1em gap. Give the chip .58em .84em padding. Default button shadow 0 6px 16px rgba(51,20,37,.095). Hover shadow 0 10px 22px rgba(51,20,37,.21). Use .3s easing for the lift. Round controls get 0 4px 14px rgba(72,33,49,.063) and an icon approximately half the disk diameter.
+- If the available width between the arc and the glass is under 190px, leave a small gap at the glass and fit the text and CTA to the available width. On very short landscape screens move the selector slightly farther left and compact its spacing. Prevent the optional chip from touching the preview. In portrait, measure the final content height again after fonts load or the viewport changes, and preserve clearance between the icon row, title, skip link and bottom bars.
+- The preview pill uses the full uppercased name. The seven exact states following “PREVIEW · EMPTY JAR” are “PREVIEW · AFTER GRANOLA”, “PREVIEW · AFTER GREEK YOGURT”, “PREVIEW · AFTER BERRY COMPOTE”, “PREVIEW · AFTER HONEY”, “PREVIEW · AFTER YOGURT CLOUD”, “PREVIEW · AFTER FRESH BERRIES” and “PREVIEW · AFTER THE CRUNCH”.
+
+## Acceptance checks
+
+1. At 1440 × 900 the stage is 1600 × 900, offset (−71.2,0). Jar center x=720. Active icon center ≈(248.65,293.20). The preview is at (720,91.8). The scale and annotation leaders stay fixed to the jar when resizing.
+2. At 390 × 844 the stage is 832 × 468 with offset (−216.424,129.92). Center the active icon at (195,565.16). Nothing scrolls. Check the seventh-step chip and both finish actions.
+3. Test all seven additions using a mixture of jar, icon and button. A double-click advances one step. Verify the visible settled frame at 4.000s after every pour, the name, progress and exact price at each checkpoint.
+4. Test skip after berries, full autoplay, pause/resume, replay from receipt, reset mid-pour, both final totals, serving, and Build another. Confirm stale callbacks never repopulate a reset jar.
+5. In reduced motion verify zero video play events and the correct static frames. Confirm all four fonts loaded, no other visible controls were added, and the browser console has no errors.

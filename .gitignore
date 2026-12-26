@@ -1,0 +1,6 @@
+/studio/study/
+/studio/*.cube
+.DS_Store
+Thumbs.db
+node_modules/
+.env
